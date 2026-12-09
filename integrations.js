@@ -15,7 +15,8 @@
   })();
   var PX = (BASE.indexOf('macbook-pro-54') >= 0) ? '/fcs' : '';
   if (BASE === '') PX = '';
-  var MEDIA = 'https://macbook-pro-54.tail1e8f41.ts.net';
+  // [12-09 FCS /dl·/chat 프록시] GH Pages는 win 절대URL(공인 프록시 경유)
+  var MEDIA = 'https://desktop-3p1n9er.tail1e8f41.ts.net';
   var DL = MEDIA + '/dl/GT_v1.0.zip';
 
   /* ── ③ 다운로드 버튼 자동 배선 ───────────────────────── */
