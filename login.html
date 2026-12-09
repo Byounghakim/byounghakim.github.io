@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 — Factory-OS</title>
+<link rel="stylesheet" href="./colors_and_type.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 0; }
+a { color: inherit; }
+.fos-nav { position:sticky;top:0;z-index:50;background:#fff;min-height:72px;display:flex;align-items:center;padding:8px 40px;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 2px 2px rgba(0,0,0,0.06),0 0 2px rgba(0,0,0,0.07);font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;flex-wrap:wrap;gap:8px; }
+.fos-nav-logo { width:32px;height:32px;border-radius:8px;background:#2F5D50;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:12px; }
+.fos-nav-wordmark { font-weight:700;font-size:18px;color:#2F5D50;margin-right:32px;letter-spacing:-0.02em;text-decoration:none; }
+.fos-nav-links { display:flex;gap:28px;align-items:center;flex:1;flex-wrap:wrap; }
+.fos-nav-link { color:rgba(0,0,0,0.87);font-weight:500;font-size:14px;border-bottom:2px solid transparent;padding-bottom:4px;text-decoration:none; }
+.fos-nav-right { display:flex;gap:10px;align-items:center; }
+.btn { font-family:'Pretendard Variable','Pretendard',sans-serif;letter-spacing:-0.01em;font-size:14px;font-weight:600;border-radius:50px;cursor:pointer;transition:all 0.2s ease;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:12px 20px;min-height:44px; }
+.btn:active { transform:scale(0.97); }
+.btn-filled { background:#3A7361;color:#fff;border-color:#3A7361; }
+.btn-dark-outlined { background:transparent;color:rgba(0,0,0,0.87);border-color:rgba(0,0,0,0.87); }
+.btn-xl { padding:16px 36px;font-size:16px;min-height:52px; }
+.btn:disabled { opacity:.55; cursor:default; transform:none; }
+.form-label { font-size:13px;font-weight:600;color:rgba(0,0,0,0.78);margin-bottom:8px;letter-spacing:-0.01em;display:block; }
+.form-input { width:100%;padding:12px 14px;min-height:48px;border:1px solid rgba(0,0,0,0.15);border-radius:10px;font-size:15px;font-family:'Pretendard Variable',sans-serif;color:rgba(0,0,0,0.87);background:#fff;outline:none; }
+.form-input:focus { border-color:#2F5D50;box-shadow:0 0 0 3px rgba(47,93,80,0.12); }
+.form-input[aria-invalid="true"] { border-color:#B3261E;border-width:2px; }
+.field-err { display:none;color:#B3261E;font-size:13px;font-weight:600;margin-top:6px;line-height:1.5; }
+.field-err.show { display:block; }
+.summary-err { display:none;background:#FDECEA;border:1px solid #B3261E;border-left:5px solid #B3261E;border-radius:10px;padding:14px 16px;margin-bottom:24px;font-size:14px;color:#7A1A15;line-height:1.6; }
+.summary-err.show { display:block; }
+.hidden { display:none !important; }
+@media (max-width:768px) {
+  .fos-nav { padding:8px 16px; }
+  .fos-nav-wordmark { margin-right:16px; }
+  .fos-nav-links { gap:16px; }
+  main { padding-left:16px !important; padding-right:16px !important; }
+}
+</style>
+</head>
+<body>
+
+<nav class="fos-nav">
+  <a href="index.html" style="display:flex;align-items:center;text-decoration:none;">
+    <div class="fos-nav-logo">F</div>
+    <div class="fos-nav-wordmark">Factory-OS</div>
+  </a>
+  <div class="fos-nav-links">
+    <a href="index.html" class="fos-nav-link">홈</a>
+    <a href="products.html" class="fos-nav-link">프로덕트</a>
+    <a href="about.html" class="fos-nav-link">회사 소개</a>
+    <a href="contact.html" class="fos-nav-link">문의</a>
+  </div>
+  <div class="fos-nav-right">
+    <a href="signup.html" class="btn btn-filled" data-fos-auth>회원가입</a>
+  </div>
+</nav>
+
+<main style="background:#fff;padding:64px 40px 96px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:440px;margin:0 auto;">
+    <div style="font-size:12px;font-weight:700;color:#cba258;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;">Sign in</div>
+    <h1 style="font-size:36px;font-weight:700;color:#2F5D50;margin:0 0 12px;letter-spacing:-0.025em;line-height:1.25;">로그인</h1>
+    <p style="font-size:15px;line-height:1.7;color:rgba(0,0,0,0.68);margin:0 0 32px;">가입하신 이메일로 로그인해 주세요.</p>
+
+    <div class="summary-err" id="summary" role="alert" aria-live="assertive"></div>
+
+    <form id="login-form" novalidate>
+      <div style="margin-bottom:24px;">
+        <label class="form-label" for="email">이메일</label>
+        <input class="form-input" id="email" type="email" autocomplete="email" placeholder="you@email.com" aria-describedby="email-err" required>
+        <div class="field-err" id="email-err">이메일 형식이 올바르지 않습니다.</div>
+      </div>
+      <div style="margin-bottom:32px;">
+        <label class="form-label" for="pw">비밀번호</label>
+        <input class="form-input" id="pw" type="password" autocomplete="current-password" placeholder="8자 이상" aria-describedby="pw-err" required>
+        <div class="field-err" id="pw-err">비밀번호를 입력해 주세요.</div>
+      </div>
+      <button class="btn btn-filled btn-xl" id="login-btn" type="submit" style="width:100%;">로그인 →</button>
+    </form>
+
+    <p style="font-size:14px;color:rgba(0,0,0,0.62);text-align:center;margin:24px 0 0;">아직 계정이 없으신가요? <a href="signup.html" style="color:#2F5D50;font-weight:700;text-decoration:none;">회원가입</a></p>
+  </div>
+</main>
+
+<script src="./auth.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('login-form'), btn = $('login-btn'), summary = $('summary');
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setErr(inputId, errId, on, msg) {
+    var i = $(inputId), e = $(errId);
+    if (msg) e.textContent = msg;
+    e.classList.toggle('show', !!on);
+    i.setAttribute('aria-invalid', on ? 'true' : 'false');
+    return !on;
+  }
+  ['email', 'pw'].forEach(function (id) {
+    $(id).addEventListener('input', function () { setErr(id, id + '-err', false); summary.classList.remove('show'); });
+  });
+
+  /* 이미 로그인 상태면 마이페이지로 */
+  if (window.FOSAuth && window.FOSAuth.isLoggedIn()) location.replace('mypage.html');
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = $('email').value.trim(), pw = $('pw').value, ok = true, first = null;
+    if (!setErr('email', 'email-err', !EMAIL_RE.test(email))) { ok = false; first = $('email'); }
+    if (!setErr('pw', 'pw-err', pw.length < 8)) { ok = false; first = first || $('pw'); }
+    if (!ok) {
+      summary.textContent = '이메일과 비밀번호를 확인해 주세요.';
+      summary.classList.add('show');
+      if (first) first.focus();
+      return;
+    }
+    btn.disabled = true; btn.textContent = '로그인 중…';
+    window.FOSAuth.login(email, pw)
+      .then(function () { location.href = 'mypage.html'; })
+      .catch(function (e) {
+        btn.disabled = false; btn.textContent = '로그인 →';
+        if (e.status === 401) {
+          summary.textContent = '이메일 또는 비밀번호가 올바르지 않습니다.';
+          setErr('pw', 'pw-err', true, '이메일 또는 비밀번호가 올바르지 않습니다.');
+        } else if (e.status === 429) {
+          summary.textContent = '로그인 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+        } else {
+          summary.textContent = '로그인에 실패했습니다 (' + (e.message || 'network') + '). 잠시 후 다시 시도해 주세요.';
+        }
+        summary.classList.add('show');
+      });
+  });
+})();
+</script>
+</body>
+</html>

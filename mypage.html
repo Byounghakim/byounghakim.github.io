@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이페이지 — Factory-OS</title>
+<link rel="stylesheet" href="./colors_and_type.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 0; }
+a { color: inherit; }
+.fos-nav { position:sticky;top:0;z-index:50;background:#fff;min-height:72px;display:flex;align-items:center;padding:8px 40px;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 2px 2px rgba(0,0,0,0.06),0 0 2px rgba(0,0,0,0.07);font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;flex-wrap:wrap;gap:8px; }
+.fos-nav-logo { width:32px;height:32px;border-radius:8px;background:#2F5D50;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:12px; }
+.fos-nav-wordmark { font-weight:700;font-size:18px;color:#2F5D50;margin-right:32px;letter-spacing:-0.02em;text-decoration:none; }
+.fos-nav-links { display:flex;gap:28px;align-items:center;flex:1;flex-wrap:wrap; }
+.fos-nav-link { color:rgba(0,0,0,0.87);font-weight:500;font-size:14px;border-bottom:2px solid transparent;padding-bottom:4px;text-decoration:none; }
+.fos-nav-right { display:flex;gap:10px;align-items:center; }
+.btn { font-family:'Pretendard Variable','Pretendard',sans-serif;letter-spacing:-0.01em;font-size:14px;font-weight:600;border-radius:50px;cursor:pointer;transition:all 0.2s ease;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:12px 20px;min-height:44px; }
+.btn:active { transform:scale(0.97); }
+.btn-filled { background:#3A7361;color:#fff;border-color:#3A7361; }
+.btn-dark-outlined { background:transparent;color:rgba(0,0,0,0.87);border-color:rgba(0,0,0,0.87); }
+.btn-xl { padding:16px 36px;font-size:16px;min-height:52px; }
+.btn:disabled { opacity:.55; cursor:default; transform:none; }
+.card { background:#fff;border:1px solid rgba(27,52,44,0.12);border-radius:14px;padding:24px; }
+.kv { display:grid;grid-template-columns:120px 1fr;gap:12px 16px;font-size:15px;line-height:1.6; }
+.kv dt { color:rgba(0,0,0,0.55);font-weight:600;font-size:13.5px; }
+.kv dd { margin:0;color:rgba(0,0,0,0.87);font-weight:600;word-break:break-all; }
+.mono { font-family:ui-monospace,Menlo,monospace; }
+.skel { background:linear-gradient(90deg,#efeee9 25%,#f7f6f2 37%,#efeee9 63%);background-size:400% 100%;animation:sk 1.2s ease infinite;border-radius:8px;height:18px; }
+@keyframes sk { 0%{background-position:100% 50%} 100%{background-position:0 50%} }
+.badge { display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:50px;font-size:12.5px;font-weight:700; }
+.badge-ok { background:#E7F3EE;color:#1E5546; }
+.badge-off { background:#FDECEA;color:#7A1A15; }
+.state-err { background:#FDECEA;border:1px solid #B3261E;border-left:5px solid #B3261E;border-radius:10px;padding:16px;color:#7A1A15;font-size:14px;line-height:1.6; }
+.hidden { display:none !important; }
+@media (max-width:768px) {
+  .fos-nav { padding:8px 16px; }
+  .fos-nav-wordmark { margin-right:16px; }
+  .fos-nav-links { gap:16px; }
+  main { padding-left:16px !important; padding-right:16px !important; }
+  .kv { grid-template-columns:1fr;gap:4px 0; }
+  .kv dd { margin-bottom:12px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="fos-nav">
+  <a href="index.html" style="display:flex;align-items:center;text-decoration:none;">
+    <div class="fos-nav-logo">F</div>
+    <div class="fos-nav-wordmark">Factory-OS</div>
+  </a>
+  <div class="fos-nav-links">
+    <a href="index.html" class="fos-nav-link">홈</a>
+    <a href="products.html" class="fos-nav-link">프로덕트</a>
+    <a href="about.html" class="fos-nav-link">회사 소개</a>
+    <a href="contact.html" class="fos-nav-link">문의</a>
+  </div>
+  <div class="fos-nav-right">
+    <button class="btn btn-dark-outlined hidden" id="logout-btn-nav" type="button">로그아웃</button>
+    <a href="login.html" class="btn btn-dark-outlined" data-fos-auth>로그인</a>
+  </div>
+</nav>
+
+<main style="background:#f7f6f2;padding:56px 40px 96px;min-height:60vh;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:640px;margin:0 auto;">
+
+    <!-- ① 로딩 -->
+    <div id="st-loading">
+      <div class="card">
+        <div class="skel" style="width:40%;height:24px;margin-bottom:20px;"></div>
+        <div class="skel" style="width:75%;margin-bottom:12px;"></div>
+        <div class="skel" style="width:55%;"></div>
+      </div>
+    </div>
+
+    <!-- ② 미로그인 -->
+    <div id="st-out" class="hidden">
+      <div class="card" style="text-align:center;padding:40px 24px;">
+        <h1 style="font-size:24px;font-weight:700;color:#2F5D50;margin:0 0 12px;">로그인이 필요합니다</h1>
+        <p style="font-size:15px;line-height:1.7;color:rgba(0,0,0,0.7);margin:0 0 28px;">계정으로 로그인하면 설치 파일과 기기 연결 상태를 관리할 수 있습니다.</p>
+        <a class="btn btn-filled btn-xl" href="login.html" style="width:100%;">로그인 →</a>
+        <a class="btn btn-dark-outlined" href="signup.html" style="width:100%;margin-top:12px;">회원가입</a>
+      </div>
+    </div>
+
+    <!-- ③ 정상 -->
+    <div id="st-ok" class="hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#cba258;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;">My account</div>
+          <h1 style="font-size:28px;font-weight:700;color:#2F5D50;margin:0;letter-spacing:-0.02em;">마이페이지</h1>
+        </div>
+        <span class="badge badge-ok" id="login-badge">로그인됨</span>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <dl class="kv">
+          <dt>이메일</dt><dd id="v-email">—</dd>
+          <dt>설치 ID</dt><dd class="mono" id="v-iid">—</dd>
+          <dt>세션 만료</dt><dd id="v-exp">—</dd>
+        </dl>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+          <div style="font-size:15px;font-weight:700;color:rgba(0,0,0,0.87);">기기 상태</div>
+          <button class="btn btn-dark-outlined" id="verify-btn" type="button">연결 확인</button>
+        </div>
+        <dl class="kv" id="dev-kv">
+          <dt>연결</dt><dd><span class="badge" id="dev-linked">확인 중…</span></dd>
+          <dt>온라인</dt><dd><span class="badge" id="dev-online">—</span></dd>
+          <dt>마지막 연결</dt><dd id="dev-seen">—</dd>
+          <dt>기록 수</dt><dd id="dev-events">—</dd>
+        </dl>
+        <div id="verify-out" style="font-size:13px;color:rgba(0,0,0,0.55);line-height:1.6;margin-top:12px;" role="status" aria-live="polite">
+          로그인한 계정의 설치 기기만 표시됩니다.
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px;">
+        <div style="font-size:15px;font-weight:700;color:rgba(0,0,0,0.87);margin-bottom:12px;">설치 파일</div>
+        <p style="font-size:14px;color:rgba(0,0,0,0.62);line-height:1.6;margin:0 0 16px;">Windows PC에 설치하면 위 설치 ID로 계정과 연결됩니다.</p>
+        <a class="btn btn-filled" href="https://macbook-pro-54.tail1e8f41.ts.net/dl/GT_v1.0.zip" download>게임치료사 v1.0 내려받기 (4.87GB)</a>
+      </div>
+
+      <button class="btn btn-dark-outlined" id="logout-btn" type="button" style="width:100%;">로그아웃</button>
+    </div>
+
+    <!-- ④ 오류 -->
+    <div id="st-err" class="hidden">
+      <div class="state-err" role="alert">
+        <strong>계정 정보를 불러오지 못했습니다.</strong>
+        <div id="err-msg" style="margin-top:8px;font-weight:500;"></div>
+      </div>
+      <button class="btn btn-filled" id="retry-btn" type="button" style="width:100%;margin-top:16px;">다시 시도</button>
+    </div>
+
+  </div>
+</main>
+
+<script src="./auth.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var A = window.FOSAuth;
+
+  function show(id) {
+    ['st-loading', 'st-out', 'st-ok', 'st-err'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
+  }
+  function fmt(ts) {
+    if (!ts) return '—';
+    var d = new Date(ts), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function logout() {
+    A.logout();
+    $('logout-btn-nav').classList.add('hidden');
+    show('st-out');
+  }
+  $('logout-btn').addEventListener('click', logout);
+  $('logout-btn-nav').addEventListener('click', logout);
+
+  function load() {
+    if (!A.isLoggedIn()) { show('st-out'); return; }
+    show('st-loading');
+    A.me().then(function (d) {
+      $('v-email').textContent = d.email || A.email() || '—';
+      $('v-iid').textContent = d.install_id || A.installId() || '—';
+      var exp = A.expiresAt();
+      $('v-exp').textContent = exp ? fmt(exp) : '—';
+      $('v-exp').setAttribute('title', '로그인 세션 유효기간 7일');
+      $('logout-btn-nav').classList.remove('hidden');
+      show('st-ok');
+      loadDevice();
+    }).catch(function (e) {
+      if (e.status === 401) { A.logout(); show('st-out'); return; }
+      $('err-msg').textContent = '(' + (e.message || 'network') + ') 잠시 후 다시 시도해 주세요.';
+      show('st-err');
+    });
+  }
+
+
+  function setBadge(id, text, kind) {
+    var el = $(id);
+    el.textContent = text;
+    el.className = 'badge ' + (kind === 'ok' ? 'badge-ok' : kind === 'off' ? 'badge-off' : '');
+  }
+  function fmtSeen(v) {
+    if (!v) return '—';
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return String(v);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function loadDevice() {
+    A.device().then(function (d) {
+      if (!d) {            /* 엔드포인트 미제공 → 존재 여부만 */
+        A.install().then(function (r) {
+          setBadge('dev-linked', r.exists ? '연결됨' : '미등록', r.exists ? 'ok' : 'off');
+          setBadge('dev-online', '정보 없음', '');
+          $('dev-seen').textContent = '—';
+          $('dev-events').textContent = '—';
+          $('verify-out').textContent = '온라인·기록 수는 서버 준비 중입니다. 연결 여부만 표시합니다.';
+        }).catch(function () {
+          setBadge('dev-linked', '확인 실패', 'off');
+        });
+        return;
+      }
+      setBadge('dev-linked', d.linked ? '연결됨' : '미등록', d.linked ? 'ok' : 'off');
+      setBadge('dev-online', d.online ? '온라인' : '오프라인', d.online ? 'ok' : 'off');
+      $('dev-seen').textContent = fmtSeen(d.last_seen);
+      $('dev-events').textContent = (typeof d.events === 'number') ? d.events.toLocaleString() + ' 건' : '—';
+      if (d.device_id) {
+        $('verify-out').textContent = '기기 ID: ' + d.device_id;
+      }
+    }).catch(function () {
+      setBadge('dev-linked', '확인 실패', 'off');
+    });
+  }
+
+  $('retry-btn').addEventListener('click', load);
+
+  $('verify-btn').addEventListener('click', function () {
+    var b = $('verify-btn'), out = $('verify-out');
+    b.disabled = true; b.textContent = '확인 중…';
+    A.device().then(function (dv) {
+      if (dv) {
+        setBadge('dev-linked', dv.linked ? '연결됨' : '미등록', dv.linked ? 'ok' : 'off');
+        setBadge('dev-online', dv.online ? '온라인' : '오프라인', dv.online ? 'ok' : 'off');
+        $('dev-seen').textContent = fmtSeen(dv.last_seen);
+        $('dev-events').textContent = (typeof dv.events === 'number') ? dv.events.toLocaleString() + ' 건' : '—';
+        out.textContent = dv.linked ? ('기기 ID: ' + (dv.device_id || '—')) : '아직 설치 신호가 없습니다. 설치 파일을 실행한 뒤 다시 확인해 주세요.';
+        return null;
+      }
+      return A.install();
+    }).then(function (d) {
+      if (!d) return;
+      out.innerHTML = d.exists
+        ? '<span class="badge badge-ok">연결됨</span> <span class="mono" style="margin-left:8px;">' + (d.install_id || '') + '</span>'
+        : '<span class="badge badge-off">미등록</span> 이 설치 ID로는 아직 설치 신호가 없습니다. 설치 파일을 실행한 뒤 다시 확인해 주세요.';
+    }).catch(function (e) {
+      out.innerHTML = '<span class="badge badge-off">확인 실패</span> ' + (e.message || 'network');
+    }).then(function () {
+      b.disabled = false; b.textContent = '연결 확인';
+    });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

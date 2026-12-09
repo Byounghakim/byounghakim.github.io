@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>FAQ — Factory-OS</title>
+<link rel="stylesheet" href="./colors_and_type.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 0; padding-bottom: 72px; }
+a { color: inherit; }
+.fos-nav { position:sticky;top:0;z-index:50;background:#fff;height:72px;display:flex;align-items:center;padding:0 40px;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 2px 2px rgba(0,0,0,0.06),0 0 2px rgba(0,0,0,0.07);font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em; }
+.fos-nav-logo { width:32px;height:32px;border-radius:8px;background:#2F5D50;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:12px; }
+.fos-nav-wordmark { font-weight:700;font-size:18px;color:#2F5D50;margin-right:32px;letter-spacing:-0.02em;text-decoration:none; }
+.fos-nav-links { display:flex;gap:28px;align-items:center;flex:1; }
+.fos-nav-link { color:rgba(0,0,0,0.87);font-weight:500;font-size:14px;border-bottom:2px solid transparent;padding-bottom:4px;text-decoration:none; }
+.fos-nav-link.active { color:#2F5D50;font-weight:600;border-bottom-color:#2F5D50; }
+.fos-nav-right { display:flex;gap:10px;align-items:center; }
+.btn { font-family:'Pretendard Variable','Pretendard',sans-serif;letter-spacing:-0.01em;font-size:14px;font-weight:600;border-radius:50px;cursor:pointer;transition:all 0.2s ease;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:7px 16px; }
+.btn:active { transform:scale(0.95); }
+.btn-filled { background:#3A7361;color:#fff;border-color:#3A7361; }
+.btn-outlined { background:transparent;color:#2F5D50;border-color:#2F5D50; }
+.btn-dark-outlined { background:transparent;color:rgba(0,0,0,0.87);border-color:rgba(0,0,0,0.87); }
+.btn-inverted { background:#fff;color:#2F5D50;border-color:#fff; }
+.btn-xl { padding:16px 36px;font-size:16px; }
+.sticky-cta-bar { position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid rgba(0,0,0,0.08);box-shadow:0 -2px 8px rgba(0,0,0,0.06);padding:12px 20px;display:flex;align-items:center;gap:12px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em; }
+.sticky-cta-txt { flex:1;font-size:13px;color:rgba(0,0,0,0.7);line-height:1.4; }
+.sticky-cta-txt strong { color:#2F5D50;font-weight:700; }
+.frap-btn { position:fixed;right:24px;bottom:88px;width:56px;height:56px;border-radius:50%;background:#3A7361;color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 6px rgba(0,0,0,0.24),0 8px 12px rgba(0,0,0,0.14);transition:all 0.2s ease;z-index:100; }
+.frap-btn:active { transform:scale(0.95); }
+.contact-overlay { position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px; }
+.contact-modal { background:#fff;border-radius:16px;width:100%;max-width:520px;padding:32px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;max-height:90vh;overflow-y:auto; }
+.contact-field { background:#fff;border:1px solid #d6dbde;border-radius:4px;padding:12px 14px;position:relative;margin-bottom:12px; }
+.contact-field-label { position:absolute;top:-7px;left:12px;background:#fff;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:rgba(0,0,0,0.7); }
+.contact-field input,.contact-field select,.contact-field textarea { width:100%;border:none;outline:none;font-size:15px;font-family:inherit;color:rgba(0,0,0,0.87);background:transparent;letter-spacing:-0.01em; }
+.contact-field textarea { resize:vertical;min-height:80px; }
+.hidden { display:none !important; }
+
+/* FAQ accordion */
+.faq-cat { margin-bottom:48px; }
+.faq-cat-eyebrow { font-size:13px;font-weight:700;color:#cba258;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:8px;font-family:'Pretendard Variable',sans-serif; }
+.faq-cat-title { font-size:24px;font-weight:700;color:rgba(0,0,0,0.87);margin:0 0 20px;letter-spacing:-0.01em; }
+.faq-item { background:#fafaf7;border-radius:12px;padding:18px 22px;margin-bottom:8px;border:1px solid rgba(0,0,0,0.04); }
+.faq-qrow { display:flex;justify-content:space-between;align-items:center;cursor:pointer; }
+.faq-q { font-size:15px;font-weight:600;color:rgba(0,0,0,0.87); }
+.faq-chev { color:#2F5D50;font-weight:700;transition:transform 300ms cubic-bezier(0.25,0.46,0.45,0.94); }
+.faq-chev.open { transform:rotate(180deg); }
+.faq-answer { font-size:14px;line-height:1.7;color:rgba(0,0,0,0.7);margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,0.06); }
+
+/* mobile nav + layout (2026-12-09 정은: 390 가로스크롤 0) */
+@media (max-width: 900px) {
+  .fos-nav { height: auto; min-height: 72px; padding: 8px 16px; flex-wrap: wrap; row-gap: 8px; }
+  .fos-nav-wordmark { margin-right: 16px; }
+  .fos-nav-links { order: 3; flex: 1 0 100%; gap: 16px; overflow-x: auto; padding-bottom: 2px; }
+  .fos-nav-link { flex: 0 0 auto; white-space: nowrap; }
+  .fos-nav-right { margin-left: auto; }
+  section[style*="padding:96px 40px"],section[style*="padding:88px 40px"],section[style*="padding:80px 40px"],section[style*="padding:72px 40px"],section[style*="padding:64px 40px"] { padding: 48px 16px !important; }
+  div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; gap: 24px !important; }
+  h1[style*="font-size:64px"],h1[style*="font-size:56px"],h1[style*="font-size:48px"],h1[style*="font-size:44px"],h1[style*="font-size:40px"] { font-size: 32px !important; }
+  img,svg,canvas,iframe,table { max-width: 100% !important; }
+  [style*="min-width:"] { min-width: 0 !important; }
+}
+
+/* mobile typography + sticky bar (2026-12-09 정은) */
+@media (max-width: 560px) {
+  h1[style*="font-size"] { font-size: 30px !important; line-height: 1.25 !important; }
+  h2[style*="font-size"] { font-size: 24px !important; }
+  body { padding-bottom: 84px; }
+  .sticky-cta-bar { padding: 10px 14px; gap: 8px; }
+  .sticky-cta-txt { font-size: 12.5px !important; line-height: 1.4 !important; }
+  .sticky-cta-bar .btn { padding: 10px 16px; min-height: 44px; white-space: nowrap; }
+  #fos-chat { bottom: 92px !important; }
+}
+</style>
+</head>
+<body>
+
+<nav class="fos-nav">
+  <a href="index.html" style="display:flex;align-items:center;text-decoration:none;">
+    <div class="fos-nav-logo">F</div>
+    <div class="fos-nav-wordmark">Factory-OS</div>
+  </a>
+  <div class="fos-nav-links">
+    <a href="gt.html" class="fos-nav-link">게임치료사</a>
+    <a href="index.html" class="fos-nav-link">홈</a>
+    <a href="products.html" class="fos-nav-link">프로덕트</a>
+    <a href="install.html" class="fos-nav-link">설치 가이드</a>
+    <a href="about.html" class="fos-nav-link">회사 소개</a>
+    <a href="patents.html" class="fos-nav-link">특허 포트폴리오</a>
+    <a href="research.html" class="fos-nav-link">연구(진행중)</a>
+    <a href="contact.html" class="fos-nav-link">문의</a>
+  </div>
+  <div class="fos-nav-right">
+    <a href="login.html" class="btn btn-dark-outlined" data-fos-auth>로그인</a>
+    <a href="signup.html" class="btn btn-filled">회원가입</a>
+    <a href="contact.html" class="btn btn-filled">무료 상담 예약</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section style="background:#f2f0eb;padding:88px 40px 56px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;text-align:center;">
+  <h1 style="font-size:48px;font-weight:700;color:#2F5D50;margin:0;letter-spacing:-0.025em;">자주 묻는 질문</h1>
+</section>
+
+<!-- FAQ Body -->
+<section style="background:#fff;padding:64px 40px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:820px;margin:0 auto;">
+
+    <!-- Category 1: 게임치료사 -->
+    <div class="faq-cat">
+      <div class="faq-cat-eyebrow">카테고리 1</div>
+      <div class="faq-cat-title">게임치료사 — 6모듈 (가족용)</div>
+
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 아이 데이터가 서버로 나가나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">게임 행동 메타데이터(게임시간·약속이행·집착 지표)만 전송됩니다. 원본 화면·음성은 가정 PC 밖으로 나가지 않습니다. 전송 방식은 아웃바운드 폴링(20초 주기, cmd_poll)으로, 가정 공유기의 포트를 열거나 방화벽을 수정할 필요가 없습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 네트워크가 끊기면 데이터가 유실되나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">유실되지 않습니다. 끊김 동안 가정 PC의 큐(최대 5000건 + 파일 백업)에 쌓이고, 재연결 시 순서대로 전송됩니다. 오류가 생겨도 게임치료사 프로그램 자체는 계속 작동합니다(Fail-safe 설계).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 게임을 강제로 끄나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">아니요. 부모와 아이가 함께 정한 약속 시간에 알림을 보낼 뿐입니다. 끄는 결정은 아이가 합니다. 강제 종료 기능은 없습니다. 약속은 부모 화면에서 언제든 수정할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 또래 비교는 어떻게 하나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">관제소·또래평가 모듈(8847)이 지역 기반 percentile을 제공합니다. 현재 게임시간 집중 기준이며, 나이·성별 세분화 비교는 수집 필드 추가 후 제공될 예정입니다. 수치는 의료적 진단이 아니라 참고 지표입니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 의료 기기인가요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">아니요. 디지털 웰빙 코칭 도구입니다. 의료적 진단·처방·치료를 대신하지 않습니다. 증상이 심각하다고 판단되면 전문가 연계 모듈(8846)을 통해 실제 의사·전문가와 연결합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 부모가 원격으로 PC를 제어할 수 있나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">네. 부모 화면에서 약속 시간 설정·변경, 알림 전송, 게임 상태 확인이 가능합니다. 비침습 아웃바운드 채널(cmd_poll)을 통해 부모 명령이 안전하게 전달됩니다.</div>
+      </div>
+    </div>
+
+    <!-- Category 2: 산업 -->
+    <div class="faq-cat">
+      <div class="faq-cat-eyebrow">카테고리 2</div>
+      <div class="faq-cat-title">SCAF + SCCU + Factory Twin Builder (산업)</div>
+
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 기존 공장 장비를 교체하거나 멈춰야 하나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">아니요. 비침습 부착이 원칙입니다. CMXF 추출공장도 기존 설비가 가동 중인 상태에서 MQTT(dnature/factory/zone1)로 연결됐습니다. 기존 PLC·장비·라인은 그대로 운영됩니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. AI가 공정을 직접 제어하나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">아니요. SCAF 두뇌(8800, 로컬 AI 서버)는 이상 탐지·규칙 제안·권고만 합니다. 실제 제어 결정은 SCCU 엣지 노드와 운영자가 내립니다. 이 분리가 GMP 환경에서 안전성과 감사 추적을 보장합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 네트워크가 끊기면 공정이 멈추나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">아니요. SCCU 엣지 노드가 클라우드 없이 독립 작동합니다. 서버 통신이 끊겨도 엣지 레벨에서 설정된 규칙대로 공정이 계속 운영됩니다. 클라우드·중앙 서버는 모니터링·분석 보조 역할입니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. Factory Twin Builder는 무엇인가요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">공장 코드를 스캔해 거동을 추출하고 노드 기반 디지털 트윈을 만드는 빌더입니다. 실물 ESP32·센서와 MQTT로 직결해 실시간 상태를 시각화(C 모드)하거나, 밸브·펌프·탱크 수위 적분 경량 모델로 공정 전체를 오프라인 시뮬(B 모드)합니다. 실물 없이 공정을 검증하는 것이 핵심 가치입니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. SCAF만 먼저 도입하고 나중에 확장할 수 있나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">네. 데이터 수집(Historian) → 시각화(콘솔) → 규칙 기반 자동화(규칙빌더) → AI 자율화(두뇌) 순으로 단계별 확장합니다. 처음부터 전부 도입할 필요가 없습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 실제 연결된 공장 사례가 있나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">네. CMXF 추출공장이 현재 실연결 상태입니다. MQTT 브로커로 장비 26개가 온라인이고, Historian이 cycle_state·booster_state·device_health·valve_ping 등 6종 measurement를 24시간 적재 중입니다.</div>
+      </div>
+    </div>
+
+    <!-- Category 3: 회사·연구·특허출원 -->
+    <div class="faq-cat">
+      <div class="faq-cat-eyebrow">카테고리 3</div>
+      <div class="faq-cat-title">회사 · 연구 · 특허출원</div>
+
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 논문은 게재되었나요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">두 편이 동료 심사 중입니다. IJCCI(게임코치 AI 비침습 로컬 AI 기반 게임중독 개입), CII(Factory-OS SCAF 비침습 제약 자동화). preprint(bioRxiv·arXiv 등) 없음. 게재 확정 후 본문을 공개합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. 특허출원은 몇 건이고 어떤 기술인가요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">4건이 한국 특허청에 출원되어 심사 중입니다. 게임코치AI (10-2026-0056546, 2026-03-30, 13항) / SLM·FOS 통합 (10-2026-0088987, 2026-05-17, 25항, 분할 Track2~7) / VCC (10-2026-0066984, 2026-04-14, 43항) / DN-001(미출원). 청구항 본문은 등록 후 공개합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-qrow" onclick="toggleFaq(this)">
+          <div class="faq-q">Q. D-Nature Co., Ltd.는 어떤 회사인가요?</div>
+          <div class="faq-chev">⌄</div>
+        </div>
+        <div class="faq-answer hidden">Factory-OS는 D-Nature Co., Ltd.(d-nature.co.kr)의 핵심 제품 라인입니다. 코어 팀 6명 + Advisory 5명이 함께합니다. 2025년 창업 후 특허출원, 논문 투고, 실공장 연결을 거쳐 현재 18개 서버 실가동 인프라를 운영 중입니다.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA bottom band -->
+<section style="background:#1B342C;padding:64px 40px;text-align:center;color:#fff;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <h2 style="font-size:28px;font-weight:700;margin:0;color:#fff;letter-spacing:-0.02em;">더 궁금한 점이 있으신가요?</h2>
+  <div style="margin-top:24px;">
+    <button class="btn btn-inverted btn-xl" onclick="openContact()">무료 상담 예약 →</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="background:#1B342C;color:#fff;padding:56px 40px 32px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;">
+  <div style="max-width:1240px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.02em;">Factory-OS</div>
+        <div style="font-size:13px;color:#cba258;font-style:italic;">자연과 기술의 조화.</div>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;">
+        <a href="products.html" style="color:rgba(255,255,255,0.85);font-size:13px;text-decoration:none;">Products</a><span style="color:rgba(255,255,255,0.3);">·</span>
+        <a href="products.html" style="color:rgba(255,255,255,0.85);font-size:13px;text-decoration:none;">Research</a><span style="color:rgba(255,255,255,0.3);">·</span>
+        <a href="about.html" style="color:rgba(255,255,255,0.85);font-size:13px;text-decoration:none;">About</a><span style="color:rgba(255,255,255,0.3);">·</span>
+        <a href="faq.html" style="color:rgba(255,255,255,0.85);font-size:13px;text-decoration:none;">FAQ</a><span style="color:rgba(255,255,255,0.3);">·</span>
+        <a href="contact.html" style="color:rgba(255,255,255,0.85);font-size:13px;text-decoration:none;">Contact</a><span style="color:rgba(255,255,255,0.3);">·</span>
+        <a href="#" style="color:rgba(255,255,255,0.85);font-size:13px;text-decoration:none;">Privacy</a><span style="color:rgba(255,255,255,0.3);">·</span>
+        <a href="#" style="color:rgba(255,255,255,0.85);font-size:13px;text-decoration:none;">Terms</a>
+      </div>
+      <div style="color:rgba(255,255,255,0.55);font-size:12px;line-height:1.6;text-align:right;">&copy; 2026 Factory-OS<br><a href="https://d-nature.co.kr" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:11px;">D-Nature Co., Ltd.</a><br>사업자등록번호: PLACEHOLDER</div>
+    </div>
+    <div style="height:1px;background:rgba(255,255,255,0.1);margin:32px 0 18px;"></div>
+    <div style="text-align:center;color:rgba(255,255,255,0.4);font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:0.12em;">NON-INVASIVE · LOCAL AI · DATA STAYS LOCAL</div>
+  </div>
+</footer>
+
+<button class="frap-btn" onclick="openContact()" aria-label="무료 상담 예약">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+<div class="sticky-cta-bar">
+  <div class="sticky-cta-txt">처음이신가요? <strong>30분 무료 진단</strong>으로 시작해 보세요.</div>
+  <button class="btn btn-filled" onclick="openContact()">무료 상담 예약</button>
+</div>
+<div class="contact-overlay hidden" id="contact-overlay" onclick="closeContact()">
+  <div class="contact-modal" onclick="event.stopPropagation()">
+    <div style="font-size:12px;font-weight:700;color:#2F5D50;letter-spacing:0.15em;text-transform:uppercase;">무료 상담 예약</div>
+    <h2 style="font-size:24px;font-weight:700;color:rgba(0,0,0,0.87);margin:6px 0 4px;">30분 진단을 신청해 주세요</h2>
+    <div style="font-size:14px;color:rgba(0,0,0,0.58);margin-bottom:20px;">담당자가 1영업일 내로 연락드립니다.</div>
+    <div class="contact-field"><span class="contact-field-label">관심 서비스</span><select><option>게임코치 AI</option><option>SCCU</option><option>자동화 공정개발</option><option>기타 / 잘 모르겠음</option></select></div>
+    <div class="contact-field"><span class="contact-field-label">이름</span><input type="text" placeholder="홍길동"></div>
+    <div class="contact-field"><span class="contact-field-label">이메일</span><input type="email" placeholder="you@example.com"></div>
+    <div class="contact-field"><span class="contact-field-label">소속 / 역할</span><input type="text" placeholder="예: 보호자 / 제약사 공정개발"></div>
+    <div class="contact-field"><span class="contact-field-label">문의 내용 (선택)</span><textarea placeholder="구체적으로 알고 싶은 점이 있다면 적어주세요."></textarea></div>
+    <div style="font-size:12px;color:rgba(0,0,0,0.58);margin-top:8px;line-height:1.5;">제출 시 개인정보처리방침에 동의하는 것으로 간주됩니다.</div>
+    <div style="margin-top:8px;"><button class="btn btn-filled" style="width:100%;padding:14px 32px;font-size:15px;" onclick="submitContact()">예약하기</button></div>
+  </div>
+</div>
+<div class="contact-overlay hidden" id="contact-success" onclick="closeSuccess()">
+  <div class="contact-modal" onclick="event.stopPropagation()" style="text-align:center;padding:48px 32px;">
+    <div style="font-size:48px;margin-bottom:8px;">✓</div>
+    <div style="font-size:22px;font-weight:700;color:#2F5D50;margin:0 0 8px;">예약이 접수되었습니다</div>
+    <div style="font-size:14px;color:rgba(0,0,0,0.58);margin-bottom:20px;">1영업일 내로 담당자가 연락드립니다.</div>
+    <button class="btn btn-outlined" onclick="closeSuccess()">닫기</button>
+  </div>
+</div>
+<script>
+function openContact(){document.getElementById('contact-overlay').classList.remove('hidden');}
+function closeContact(){document.getElementById('contact-overlay').classList.add('hidden');}
+function submitContact(){document.getElementById('contact-overlay').classList.add('hidden');document.getElementById('contact-success').classList.remove('hidden');}
+function closeSuccess(){document.getElementById('contact-success').classList.add('hidden');}
+function toggleFaq(qrow) {
+  var answer = qrow.parentElement.querySelector('.faq-answer');
+  var chev = qrow.querySelector('.faq-chev');
+  var isOpen = !answer.classList.contains('hidden');
+  document.querySelectorAll('.faq-answer').forEach(function(a){a.classList.add('hidden');});
+  document.querySelectorAll('.faq-chev').forEach(function(c){c.classList.remove('open');});
+  if (!isOpen) { answer.classList.remove('hidden'); chev.classList.add('open'); }
+}
+</script>
+<script src="./auth.js" defer></script>
+<script src="./integrations.js" defer></script>
+<div id="fos-legal" style="background:#1B342C;color:rgba(255,255,255,.75);padding:20px 24px;font-family:'Pretendard Variable',sans-serif;font-size:12.5px;text-align:center">
+<a href="terms.html" style="color:#fff;text-decoration:none;margin:0 10px">이용약관</a>·<a href="privacy.html" style="color:#fff;text-decoration:none;margin:0 10px">개인정보처리방침</a>·<a href="contact.html" style="color:#fff;text-decoration:none;margin:0 10px">문의</a>
+</div>
+<style id="fos-fab-fix">
+/* FAB 중복·겹침 정리 [2026-12-09 fos-정은] */
+.frap-btn{display:none !important}
+@media(max-width:900px){
+  /* 모바일: 하단 고정 CTA(sticky)가 상담을 담당 → nav 중복 CTA 숨김 */
+  .fos-nav-right a[href="contact.html"]{display:none !important}
+  #fos-chat{bottom:84px !important}
+  #fos-chat .panel{bottom:68px;height:min(440px,62vh)}
+}
+@media(max-width:430px){
+  #fos-chat{right:14px !important;bottom:88px !important}
+}
+</style>
+</body>
+</html>

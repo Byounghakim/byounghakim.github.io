@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>특허출원 — Factory-OS</title>
+<link rel="stylesheet" href="./colors_and_type.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0;padding:0; }
+a { color:inherit; }
+.fos-nav { position:sticky;top:0;z-index:50;background:#fff;min-height:72px;display:flex;align-items:center;padding:8px 40px;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 2px 2px rgba(0,0,0,0.06),0 0 2px rgba(0,0,0,0.07);font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;flex-wrap:wrap;gap:8px; }
+.fos-nav-logo { width:32px;height:32px;border-radius:8px;background:#2F5D50;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:12px; }
+.fos-nav-wordmark { font-weight:700;font-size:18px;color:#2F5D50;margin-right:32px;letter-spacing:-0.02em;text-decoration:none; }
+.fos-nav-links { display:flex;gap:28px;align-items:center;flex:1;flex-wrap:wrap; }
+.fos-nav-link { color:rgba(0,0,0,0.87);font-weight:500;font-size:14px;border-bottom:2px solid transparent;padding-bottom:4px;text-decoration:none; }
+.fos-nav-link.active { color:#2F5D50;font-weight:600;border-bottom-color:#2F5D50; }
+.fos-nav-right { display:flex;gap:10px;align-items:center; }
+.btn { font-family:'Pretendard Variable',sans-serif;font-size:14px;font-weight:600;border-radius:50px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 20px;min-height:44px; }
+.btn-dark-outlined { background:transparent;color:rgba(0,0,0,0.87);border-color:rgba(0,0,0,0.87); }
+.hero { background:#f2f0eb;padding:80px 40px 56px;text-align:center;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em; }
+.hero h1 { font-size:44px;font-weight:700;color:#2F5D50;letter-spacing:-0.025em;margin:0 0 20px;line-height:1.2; }
+.hero p { max-width:700px;margin:0 auto;font-size:17px;line-height:1.75;color:rgba(0,0,0,0.7); }
+.wrap { max-width:960px;margin:0 auto;padding:56px 24px 80px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em; }
+.item { border:1px solid rgba(27,52,44,0.12);border-radius:14px;padding:24px;margin-bottom:16px; }
+.item .head { display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px; }
+.item .num { font-family:'JetBrains Mono',monospace;font-weight:700;color:#2F5D50;font-size:15px; }
+.item .state { font-size:12px;font-weight:700;color:#8A6A1F;background:#F6EEDC;border-radius:50px;padding:4px 12px; }
+.item .short { font-size:17px;font-weight:700;color:rgba(0,0,0,0.87);margin:0 0 16px;line-height:1.5; }
+dl { display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0;font-size:14.5px;line-height:1.7; }
+dt { color:rgba(0,0,0,0.55);font-weight:600;font-size:13px; }
+dd { margin:0;color:rgba(0,0,0,0.8); }
+.note { font-size:13.5px;color:rgba(0,0,0,0.55);margin-top:20px;line-height:1.75; }
+@media (max-width:768px){ .fos-nav{padding:8px 16px} .fos-nav-wordmark{margin-right:16px} .fos-nav-links{gap:16px} .hero{padding:56px 16px 40px} .hero h1{font-size:30px} .wrap{padding:40px 16px 64px} dl{grid-template-columns:1fr;gap:4px 0} dd{margin-bottom:12px} }
+</style>
+</head>
+<body>
+<nav class="fos-nav">
+  <a href="index.html" style="display:flex;align-items:center;text-decoration:none;">
+    <div class="fos-nav-logo">F</div><div class="fos-nav-wordmark">Factory-OS</div>
+  </a>
+  <div class="fos-nav-links">
+    <a href="gt.html" class="fos-nav-link">게임치료사</a>
+    <a href="index.html" class="fos-nav-link">홈</a>
+    <a href="products.html" class="fos-nav-link">프로덕트</a>
+    <a href="research.html" class="fos-nav-link">연구·논문</a>
+    <a href="patents.html" class="fos-nav-link active">특허출원</a>
+    <a href="install.html" class="fos-nav-link">설치 가이드</a>
+    <a href="about.html" class="fos-nav-link">회사 소개</a>
+    <a href="patents.html" class="fos-nav-link">특허 포트폴리오</a>
+    <a href="research.html" class="fos-nav-link">연구(진행중)</a>
+    <a href="contact.html" class="fos-nav-link">문의</a>
+  </div>
+  <div class="fos-nav-right"><a href="login.html" class="btn btn-dark-outlined" data-fos-auth>로그인</a></div>
+</nav>
+
+<section class="hero">
+  <h1>핵심 기술은<br>특허출원으로 보호됩니다.</h1>
+  <p>출원번호·명칭·출원일까지만 공개합니다. 청구범위·명세서·도면은 출원공개 전까지 비공개입니다.</p>
+</section>
+
+<main class="wrap">
+  <div class="item">
+    <div class="head">
+      <span class="num">10-2026-0056546</span>
+      <span class="state">특허출원 중</span>
+    </div>
+    <p class="short">게임 행동 관찰 기반 자기조절 코칭</p>
+    <dl>
+      <dt>출원 명칭</dt>
+      <dd>프라이버시 보호 기반의 하이브리드 인공지능 게임 행동 분석 및 코칭 시스템, 그 코칭 방법, 게임 행동 데이터에 기반한 인지 적성 분석 방법, 및 인공지능 기반 전문가 자동 연계 시스템</dd>
+      <dt>출원일</dt>
+      <dd style="font-family:'JetBrains Mono',monospace">2026-03-30</dd>
+      <dt>상태</dt>
+      <dd>특허출원 중 (심사 단계)</dd>
+    </dl>
+  </div>
+
+  <div class="item">
+    <div class="head">
+      <span class="num">10-2026-0088987</span>
+      <span class="state">특허출원 중</span>
+    </div>
+    <p class="short">비침습 스마트팩토리 데이터 수집·관리 시스템 <span style="font-weight:500;color:rgba(0,0,0,0.55);font-size:14px;">(사내 약칭 SLM-FOS)</span></p>
+    <dl>
+      <dt>출원 명칭</dt>
+      <dd>외부 또는 내부 VLM 연동 분산 비침습 스마트팩토리 데이터 수집·관리 시스템 및 방법</dd>
+      <dt>출원일</dt>
+      <dd style="font-family:'JetBrains Mono',monospace">2026-05-17</dd>
+      <dt>우선일</dt>
+      <dd style="font-family:'JetBrains Mono',monospace">2026-03-30</dd>
+      <dt>상태</dt>
+      <dd>특허출원 중 (심사 단계)</dd>
+    </dl>
+  </div>
+
+  <p class="note">
+    ※ 표시명은 이해를 돕기 위한 축약이며, 법적 효력은 출원 명칭을 따릅니다.<br>
+    ※ 청구범위는 출원공개 전까지 비공개입니다(출원공개 시점: 게임 행동 관찰 기반 건 2027-09 경, 비침습 스마트팩토리 건 2027-11 경 예상).<br>
+    ※ 라이선스·기술이전 문의는 <a href="contact.html" style="color:#2F5D50;font-weight:700;">문의</a>로 접수해 주세요.
+  </p>
+</main>
+
+<div id="fos-legal" style="background:#1B342C;color:rgba(255,255,255,.75);padding:20px 24px;font-family:'Pretendard Variable',sans-serif;font-size:12.5px;text-align:center">
+<a href="terms.html" style="color:#fff;text-decoration:none;margin:0 10px">이용약관</a>·<a href="privacy.html" style="color:#fff;text-decoration:none;margin:0 10px">개인정보처리방침</a>·<a href="contact.html" style="color:#fff;text-decoration:none;margin:0 10px">문의</a>
+</div>
+<script src="./auth.js" defer></script>
+</body>
+</html>

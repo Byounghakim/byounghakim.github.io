@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임치료사 (게임코치) — Factory-OS</title>
+<link rel="stylesheet" href="./colors_and_type.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0;padding:0; }
+a { color:inherit; }
+.fos-nav { position:sticky;top:0;z-index:50;background:#fff;min-height:72px;display:flex;align-items:center;padding:8px 40px;box-shadow:0 1px 3px rgba(0,0,0,0.1),0 2px 2px rgba(0,0,0,0.06),0 0 2px rgba(0,0,0,0.07);font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em;flex-wrap:wrap;gap:8px; }
+.fos-nav-logo { width:32px;height:32px;border-radius:8px;background:#2F5D50;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:12px; }
+.fos-nav-wordmark { font-weight:700;font-size:18px;color:#2F5D50;margin-right:32px;letter-spacing:-0.02em;text-decoration:none; }
+.fos-nav-links { display:flex;gap:28px;align-items:center;flex:1;flex-wrap:wrap; }
+.fos-nav-link { color:rgba(0,0,0,0.87);font-weight:500;font-size:14px;border-bottom:2px solid transparent;padding-bottom:4px;text-decoration:none; }
+.fos-nav-link.active { color:#2F5D50;font-weight:600;border-bottom-color:#2F5D50; }
+.fos-nav-right { display:flex;gap:10px;align-items:center; }
+.btn { font-family:'Pretendard Variable',sans-serif;font-size:14px;font-weight:600;border-radius:50px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 20px;min-height:44px; }
+.btn-filled { background:#3A7361;color:#fff;border-color:#3A7361; }
+.btn-dark-outlined { background:transparent;color:rgba(0,0,0,0.87);border-color:rgba(0,0,0,0.87); }
+.btn-xl { padding:16px 36px;font-size:16px;min-height:52px; }
+.hero { background:#1B342C;color:#fff;padding:88px 40px 64px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em; }
+.hero .inner { max-width:980px;margin:0 auto; }
+.hero .eyebrow { font-size:12px;font-weight:700;color:#cba258;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:16px; }
+.hero h1 { font-size:48px;font-weight:700;letter-spacing:-0.025em;line-height:1.2;margin:0 0 20px; }
+.hero p { font-size:18px;line-height:1.75;color:rgba(255,255,255,0.78);max-width:640px;margin:0 0 32px; }
+.wrap { max-width:980px;margin:0 auto;padding:64px 24px 80px;font-family:'Pretendard Variable',sans-serif;letter-spacing:-0.01em; }
+.grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:16px; }
+.card { border:1px solid rgba(27,52,44,0.12);border-radius:14px;padding:24px; }
+.card h3 { margin:0 0 8px;font-size:17px;color:rgba(0,0,0,0.87); }
+.card p { margin:0;font-size:14.5px;line-height:1.75;color:rgba(0,0,0,0.68); }
+h2.sec { font-size:22px;color:rgba(0,0,0,0.87);margin:48px 0 16px; }
+.flow { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px; }
+.flow div { background:#f2f0eb;border-radius:14px;padding:18px;font-size:14px;line-height:1.7;color:rgba(0,0,0,0.75); }
+@media (max-width:768px){ .fos-nav{padding:8px 16px} .fos-nav-wordmark{margin-right:16px} .fos-nav-links{gap:16px} .hero{padding:56px 16px 40px} .hero h1{font-size:32px} .wrap{padding:40px 16px 64px} }
+</style>
+</head>
+<body>
+<nav class="fos-nav">
+  <a href="index.html" style="display:flex;align-items:center;text-decoration:none;">
+    <div class="fos-nav-logo">F</div><div class="fos-nav-wordmark">Factory-OS</div>
+  </a>
+  <div class="fos-nav-links">
+    <a href="gt.html" class="fos-nav-link">게임치료사</a>
+    <a href="index.html" class="fos-nav-link">홈</a>
+    <a href="products.html" class="fos-nav-link active">프로덕트</a>
+    <a href="research.html" class="fos-nav-link">연구·논문</a>
+    <a href="patents.html" class="fos-nav-link">특허출원</a>
+    <a href="install.html" class="fos-nav-link">설치 가이드</a>
+    <a href="about.html" class="fos-nav-link">회사 소개</a>
+    <a href="contact.html" class="fos-nav-link">문의</a>
+  </div>
+  <div class="fos-nav-right"><a href="login.html" class="btn btn-dark-outlined" data-fos-auth>로그인</a></div>
+</nav>
+
+<section class="hero">
+  <div class="inner">
+    <div class="eyebrow">Game Therapist · 가정용</div>
+    <h1>아이 게임 습관,<br>원본은 집안에 있습니다.</h1>
+    <p>아이 PC에 설치하면 아이와 대화하고, 약속을 함께 정하고, 게임 시간을 스스로 지킬 수 있게 돕습니다. 모든 판단은 집안 PC에서 처리되고, 보호자 화면에는 요약만 전달됩니다.</p>
+    <a class="btn btn-filled btn-xl" href="https://macbook-pro-54.tail1e8f41.ts.net/dl/GT_v1.0.zip" download>설치 파일 내려받기 (v1.0)</a>
+    <a class="btn btn-dark-outlined btn-xl" href="install.html" style="margin-left:8px;color:#fff;border-color:rgba(255,255,255,0.6);">설치 가이드 보기</a>
+  </div>
+</section>
+
+<main class="wrap">
+  <h2 class="sec">무엇을 하나요</h2>
+  <div class="grid">
+    <div class="card"><h3>아이와 대화</h3><p>마이크로 아이 목소리를 듣고 짧게 응답합니다. 대화 품질과 무음 오인식을 매일 점검합니다.</p></div>
+    <div class="card"><h3>약속 정하고 지키기</h3><p>게임 시간을 함께 약속합니다. 게임을 시작하면 남은 시간을 알려 주고, 지킨 날은 기록으로 남깁니다.</p></div>
+    <div class="card"><h3>보호자 리포트</h3><p>오늘의 약속·게임 시간·아이 상태를 보호자 화면에서 한눈에 확인합니다.</p></div>
+    <div class="card"><h3>원격 지원</h3><p>설정이 꼬였을 때 보호자 승인 후에만 지원팀이 피시본 화면을 열어 함께 해결합니다.</p></div>
+  </div>
+
+  <h2 class="sec">어떻게 처리되나요</h2>
+  <div class="flow">
+    <div><strong>① 기기 안에서</strong><br>목소리 인식·얼굴 확인·게임 감지는 집안 PC 안에서 처리됩니다.</div>
+    <div><strong>② 요약만 전송</strong><br>서버에는 상태 요약과 연결 신호만 전송됩니다(대화 원음 보관 안 함).</div>
+    <div><strong>③ 보호자 화면</strong><br>보호자는 로그인한 화면에서만 아이 상태를 확인합니다.</div>
+    <div><strong>④ 승인 기반 원격</strong><br>원격 지원은 보호자가 승인한 동안에만 열립니다.</div>
+  </div>
+
+  <h2 class="sec">이런 집에 맞습니다</h2>
+  <ul style="font-size:15px;line-height:1.9;color:rgba(0,0,0,0.72);padding-left:20px;margin:0;">
+    <li>아이와 게임 시간을 두고 매일 실랑이가 반복되는 집</li>
+    <li>보호자가 일하는 시간에 아이 상태를 확인하고 싶은 집</li>
+    <li>저사양 PC(셀러론급)에서도 돌아가야 하는 환경</li>
+  </ul>
+
+  <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap;">
+    <a class="btn btn-filled btn-xl" href="signup.html">계정 만들기</a>
+    <a class="btn btn-dark-outlined btn-xl" href="contact.html">도입 상담</a>
+  </div>
+</main>
+
+<div id="fos-legal" style="background:#1B342C;color:rgba(255,255,255,.75);padding:20px 24px;font-family:'Pretendard Variable',sans-serif;font-size:12.5px;text-align:center">
+<a href="terms.html" style="color:#fff;text-decoration:none;margin:0 10px">이용약관</a>·<a href="privacy.html" style="color:#fff;text-decoration:none;margin:0 10px">개인정보처리방침</a>·<a href="contact.html" style="color:#fff;text-decoration:none;margin:0 10px">문의</a>
+</div>
+<script src="./auth.js" defer></script>
+</body>
+</html>
